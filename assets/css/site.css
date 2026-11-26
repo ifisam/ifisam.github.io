@@ -114,6 +114,17 @@ img { max-width: 100%; height: auto; }
 
 .big-number { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
 .sky .small { color: var(--meta); }
+.wx-now { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+.wx-now[hidden] { display: none; }
+.wx-icon { display: inline-flex; flex: none; }
+.wx-icon svg { width: 44px; height: 44px; }
+.wx-icon svg[hidden] { display: none; }
+.wx-icon .fill-a { fill: var(--a); }
+.wx-icon .fill-b { fill: var(--b); }
+.wx-icon .stroke-a { stroke: var(--a); stroke-width: 2; }
+.wx-text { min-width: 0; }
+.wx-label { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.wx-temp { margin-left: auto; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
 .wx-line { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
 .wx-line .small { color: var(--fg); }
 .swatches { display: inline-flex; flex: none; }

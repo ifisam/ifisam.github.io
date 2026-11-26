@@ -54,6 +54,11 @@ layout: default
       <div class="big-number" data-sun-time>—</div>
       <p data-sun-line></p>
       <p class="small" data-mode-line></p>
+      <div class="wx-now" data-wx-now hidden>
+        <span class="wx-icon" aria-hidden="true">{% include wx-icons.html %}</span>
+        <div class="wx-text"><div class="wx-label" data-wx-label>{{ t.weather_checking }}</div><div class="small">{{ t.weather_in_trier }}</div></div>
+        <div class="wx-temp" data-wx-temp></div>
+      </div>
       <div class="wx-line"><span class="swatches" aria-hidden="true"><span class="sw sw-a"></span><span class="sw sw-b"></span></span><span class="small" data-wx-line></span></div>
     </section>
   </div>

@@ -24,7 +24,7 @@
 
   // Weather kind -> Wada combination (colours themselves live in site.css).
   var PALETTES = {
-    clear:  { no: 99, a: 'Cerulian Blue', b: 'Pale Lemon Yellow', en: 'clear sky', de: 'klarer Himmel' },
+    clear:  { no: 99, a: 'Cerulian Blue', b: 'Pale Lemon Yellow', en: 'clear sky', de: 'klarer Himmel', enDay: 'Sunny', deDay: 'Sonnig', enNight: 'Clear', deNight: 'Klar' },
     partly: { no: 25, a: 'Etruscan Red', b: 'Nile Blue', en: 'partly cloudy', de: 'teils bewölkt' },
     cloudy: { no: 34, a: 'Eosine Pink', b: 'Neutral Gray', en: 'cloudy', de: 'bewölkt' },
     fog:    { no: 11, a: 'Mineral Gray', b: 'Ivory Buff', en: 'fog', de: 'Nebel' },
@@ -79,6 +79,15 @@
     root.setAttribute('data-wx', kind);
     $$('[data-wada-no]').forEach(function (el) { el.textContent = p.no; });
     set('[data-wx-line]', live ? T.wx(p[lang], temp, p.no, p.a, p.b) : T.wxDefault(p.no, p.a, p.b));
+    if (!live) return;
+    var isDay = window.SiteTheme.sun(Date.now()).isDay;
+    var label = p[lang + (isDay ? 'Day' : 'Night')] || p[lang];
+    set('[data-wx-label]', label.charAt(0).toUpperCase() + label.slice(1));
+    set('[data-wx-temp]', temp != null ? temp + '°' : '');
+    var now = $('[data-wx-now]'); if (now) now.hidden = false;
+    $$('[data-wx-now] svg[data-icon]').forEach(function (svg) {
+      if (svg.getAttribute('data-icon') === kind) svg.removeAttribute('hidden'); else svg.setAttribute('hidden', '');
+    });
   }
   var cached = null;
   try { cached = JSON.parse(sessionStorage.getItem('trier-wx') || 'null'); } catch (e) {}
