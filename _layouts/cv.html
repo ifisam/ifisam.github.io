@@ -2,25 +2,47 @@
 layout: default
 ---
 {% include lang.html %}
-{{ content }}
-
-{% assign cv_sections = "education,academic-experience,voluntary-experience,skills" | split: "," %}
-<div class="row g-5 mb-5">
-  <div>
-    <h1 class="h3 fw-bold border-bottom pb-3 mb-5">{{ t.cv }}</h1>
-    {% for key in cv_sections %}
-    {% assign label_key = key | replace: "-", "_" %}
-    <div class="row g-5 mb-5">
-      <div class="col-md-2">
-        <h2 class="h4">{{ t[label_key] }}</h2>
-      </div>
-      <div class="col-md-10">
-        {% for section in cv[key] %}
-          <p class="fw-bold">{{ section.title }}</p>
-          <p>{{ section.description }}</p>
-        {% endfor %}
-      </div>
+<div class="stack">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">{{ t.cv }}</h1>
+      <p class="lead">{{ t.cv_intro }}</p>
     </div>
-    {% endfor %}
   </div>
+  <div class="row">
+    <section class="tile tile-soft">
+      {% include marker.html text=t.education %}
+      {% for e in cv.education %}<div class="entry"><div class="small strong">{{ e.dates }}</div><div class="entry-title">{{ e.title }}</div><div>{{ e.place }}</div></div>{% endfor %}
+    </section>
+    <section class="tile tile-accent">
+      <div class="eyebrow"><span class="marker marker-ink" aria-hidden="true"></span>{{ t.awards }}</div>
+      {% for a in cv.awards %}<div class="entry"><div class="small strong">{{ a.dates }}</div><div class="entry-title">{{ a.title }}</div><div>{{ a.text }}</div></div>{% endfor %}
+    </section>
+  </div>
+  <section class="tile">
+    {% include marker.html text=t.experience %}
+    <div class="timeline">
+      {% for x in cv.experience %}
+      <div class="timeline-row">
+        <div class="small strong">{{ x.dates }}</div>
+        <div>
+          <div class="entry-title">{{ x.title }}</div>
+          <div>{{ x.org }}</div>
+          <ul>{% for b in x.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <div class="row">
+    <section class="tile tile-wide">
+      {% include marker.html text=t.skills %}
+      <div class="chips">{% for s in cv.skills %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+    </section>
+    <section class="tile">
+      {% include marker.html text=t.languages %}
+      {% for l in cv.languages %}<div class="kv"><span>{{ l.name }}</span><b>{{ l.level }}</b></div>{% endfor %}
+    </section>
+  </div>
+  {{ content }}
 </div>

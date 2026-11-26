@@ -1,11 +1,10 @@
 {% assign privacy_page = site.pages | where: "ref", "privacy" | where: "lang", lang | first %}
-<footer class="pt-5 my-5 text-muted border-top">
-  <div class="row">
-    <div class="col-md-6 text-end social-media-icons">
-      {% for item in site.data.settings.social %}
-        <a href="{{ item.link }}" class="ms-3" rel="me">{% if item.icon == "envelope" %}{{ t.email }}{% else %}{{ item.name }}{% endif %}</a>
-      {% endfor %}
-      {% if privacy_page %}<a href="{{ site.github.url }}{{ privacy_page.url }}" class="ms-3">{{ t.privacy }}</a>{% endif %}
-    </div>
-  </div>
+<footer class="site-footer">
+  <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}{% if privacy_page %} · <a href="{{ privacy_page.url | relative_url }}">{{ t.privacy }}</a>{% endif %}</span>
+  <span class="badges" aria-hidden="true">
+    <span class="badge"><span>MARKDOWN</span><span>INSIDE</span></span>
+    <span class="badge"><span>RSS</span><span>FEED</span></span>
+    <span class="badge"><span>NO</span><span>COOKIES</span></span>
+  </span>
+  <span>{{ t.best_viewed }} {{ t.colours }} <span data-wada-no>25</span>.</span>
 </footer>

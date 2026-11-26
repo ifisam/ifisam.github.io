@@ -1,0 +1,27 @@
+# Updates shown in the "Updates" tile on the home page, newest first.
+# Add a new entry at the TOP. The version number (v2026.11) is made from the date.
+#
+# - date: 2026-12        # year-month
+#   kind: Award          # a short label: Award, Teaching, New role, Talk, Paper, Site ...
+#   title: Short headline
+#   text: One sentence of detail.
+
+- date: 2026-11
+  kind: Site
+  title: Rebuilt this website
+  text: Now written in Markdown, and it follows the sun where you are and the weather in Trier.
+
+- date: 2026-10
+  kind: Award
+  title: Won the DAAD Prize
+  text: Universität Trier, for academic achievement and intercultural commitment.
+
+- date: 2026-10
+  kind: Teaching
+  title: Teaching Research Case Studies
+  text: Teaching assistant for the course in the winter term 2026/27.
+
+- date: 2026-06
+  kind: New role
+  title: Joined CL & DH as Research Assistant
+  text: "Universität Trier: social-media data analysis and the group's GPU servers."

@@ -1,7 +1,17 @@
 ---
 layout: default
 ---
-
-{{ content }}
-
-{% include contact.html %}
+{% include lang.html %}
+<div class="stack-lg">
+  <h1 class="page-title">{{ t.contact }}</h1>
+  <div class="row">
+    <a class="tile tile-soft tile-link" href="mailto:{{ site.data.settings.email }}">
+      <span class="eyebrow">{{ t.email }}</span>
+      <span class="tile-headline break">{{ site.data.settings.email }}</span>
+    </a>
+    <section class="tile">
+      <span class="eyebrow">{{ t.post }}</span>
+      <address class="address">{{ content }}</address>
+    </section>
+  </div>
+</div>

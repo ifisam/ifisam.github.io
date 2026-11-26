@@ -1,0 +1,60 @@
+education:
+- {dates: '04/2025 – heute', title: 'M.Sc. Natural Language Processing', place: 'Universität Trier, Deutschland'}
+- {dates: '02/2015 – 07/2019', title: 'B.Sc. Computer Science and Engineering', place: 'Bangladesh Army University of Science and Technology'}
+
+awards:
+- {dates: '10/2026', title: 'DAAD-Preis, Universität Trier', text: 'Für akademische Leistungen und interkulturelles Engagement.'}
+- {dates: '06/2025 – 12/2026', title: 'Finanzteam, FSR CoDiPho', text: 'Fachschaft Computerlinguistik, Digital Humanities und Phonetik.'}
+- {dates: '05/2025 – 12/2025', title: 'Vorsitz, RASt', text: 'Autonomes Referat ausländischer Studierender: Wohnen, Ankommen und Kommunikation.'}
+
+experience:
+- dates: '06/2026 – heute'
+  title: 'Wissenschaftliche Hilfskraft'
+  org: 'Computerlinguistik und Digital Humanities, Universität Trier'
+  bullets:
+  - 'Social-Media-Datenanalyse für ein Projekt zur vergleichenden linguistischen Analyse'
+  - 'Betreuung der Server und GPUs für die Forschung'
+  - 'Tutor: Research Case Studies (Wintersemester 2026/27), Natural Language Processing (Sommersemester 2026)'
+- dates: '10/2025 – 08/2026'
+  title: 'Wissenschaftliche Hilfskraft – IT'
+  org: 'Klinische Psychologie und Psychotherapie, Universität Trier'
+  bullets:
+  - 'Datenbankbetrieb und Backend-Entwicklung mit Python und Docker'
+  - 'Einsatz der Spracherkennung Whisper zur Auswertung von Trainee-Evaluationen (DFKI-Projekt PsyRAI)'
+- dates: '04/2025 – 03/2026'
+  title: 'Werkstudent – Industrial Metaverse mit GenAI'
+  org: 'Robert Bosch GmbH, Bühl'
+  bullets:
+  - 'Entwurf und Simulation eines virtuellen NPC-Avatars für Schulungen in der Fertigung'
+  - 'Recherche zu Digital Twins und Metaverse (Meta Quest 3), dokumentiert in Confluence und Jira'
+- dates: '09/2024 – 04/2025'
+  title: 'Praktikum – Industrial Metaverse'
+  org: 'Robert Bosch GmbH, Bühl'
+  bullets:
+  - 'Anwendungsfälle erarbeitet und einen Proof of Concept mit internen und externen Partnern umgesetzt'
+  - 'HELA entwickelt, einen XR-Metahuman-Lernassistenten für gesprochene Echtzeit-Gespräche'
+- dates: '07/2023 – 11/2023'
+  title: 'Wissenschaftliche Hilfskraft'
+  org: 'Duale Hochschule Baden-Württemberg Stuttgart'
+  bullets:
+  - 'Entwicklung einer regionalen 3D-KI-Plattform für KMU in Baden-Württemberg'
+- dates: '06/2023 – 09/2023'
+  title: 'Studentische Hilfskraft'
+  org: 'HLRS, Universität Stuttgart'
+  bullets:
+  - 'Power-BI- und Excel-Visualisierungen von Finanzdaten für über 22 EU-Partner'
+- dates: '11/2021 – 05/2022'
+  title: 'Management Trainee Officer'
+  org: 'RFL Group, Bangladesch'
+  bullets:
+  - 'Vertriebs-Dashboards für das Management-Reporting'
+  - 'Eine Wissensdatenbank, die die Einarbeitungszeit um 60 % verkürzte'
+  - 'Leitung eines Teams, das den regionalen Umsatz um 20 % steigerte'
+
+skills: [Python, C++, SQL, PyTorch, NumPy, pandas, Matplotlib, OpenCV, ChromaDB, FastAPI, Docker, AWS, Git, SSH, Linux, Power BI, Jira, Confluence]
+
+languages:
+- {name: 'Bengalisch', level: 'Muttersprache'}
+- {name: 'Englisch', level: 'C1'}
+- {name: 'Deutsch', level: 'B1'}
+- {name: 'Französisch', level: 'A1'}

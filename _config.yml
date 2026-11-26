@@ -1,10 +1,11 @@
-url: "https://ifisam.github.io" # the base hostname & protocol for your site, e.g. http://example.com
-baseurl: "" # the subpath of your site, e.g. /blog
-title: "Iftakharul Islam" # the name of your site, e.g. ACME Corp.
+url: "https://ifisam.github.io"
+baseurl: ""
+title: "Iftakharul Islam"
 tagline: "NLP Researcher in AI Safety, Security and Large Language Models"
 description: "Iftakharul Islam is an NLP researcher at Universität Trier, Germany, working on Large Language Models with a focus on AI safety, security, and trustworthy AI."
 lang: en
 image: /assets/img/profile.jpg
+repository: ifisam/ifisam.github.io
 
 author:
   name: Iftakharul Islam
@@ -15,37 +16,49 @@ social:
   links:
     - https://github.com/ifisam
     - https://linkedin.com/in/iftakharul-islam
+    - https://bsky.app/profile/ifisam.bsky.social
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# Posts: write Markdown files in _posts/blog/ or _posts/learning/.
+# The folder sets the label, layout and URL, so a post only needs a title.
 
 defaults:
   - scope:
       path: ""
     values:
       image: /assets/img/profile.jpg
+  - scope:
+      path: "_posts/blog"
+      type: posts
+    values:
+      layout: post
+      category: blog
+      label: Blog
+      permalink: /:categories/:year/:month/:title/
+  - scope:
+      path: "_posts/learning"
+      type: posts
+    values:
+      layout: post
+      category: learning
+      label: Learning
+      permalink: /:categories/:year/:month/:title/
 
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# Theme sample content that should not be published or indexed
 exclude:
-  - courses
-  - courses.md
-  - people
-  - people.md
   - README.md
-  - CHANGELOG.md
   - LICENSE.txt
-  - screenshot.png
-  - academic.gemspec
   - Gemfile
   - Gemfile.lock
   - vendor
+  - scripts
   - .claude
-  - assets/libs/fontawesome
-  # Unused theme images (about 52 MB)
-  - assets/img/contact.jpg
-  - assets/img/graduate-student.jpg
-  - assets/img/home.jpg
   - assets/img/ifisam.jpg
-  - assets/img/lab-technician.jpg
-  - assets/img/primary-investigator.jpg

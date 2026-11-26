@@ -1,0 +1,7 @@
+{% assign p = include.post %}{% assign cat = p.categories | first | default: "blog" %}
+<a class="{{ include.variant | default: 'post-card' }}" href="{{ p.url | relative_url }}" data-cat="{{ cat }}">
+  <span class="post-meta"><span class="chip chip-{{ cat }}">{{ t[cat] | default: p.label }}</span><span>{% if include.variant == "post-row" %}{{ p.date | date: "%b %-d, %Y" }}{% else %}{{ p.date | date: "%A, %B %-d, %Y" }}{% endif %} · {% include reading-time.html content=p.content %} {{ t.min_read }}</span></span>
+  <span class="post-title">{{ p.title }}</span>
+  {% if p.summary %}<span class="post-summary">{{ p.summary }}</span>{% endif %}
+  {% if include.variant != "post-row" %}<span class="post-more">{{ t.read }} <span class="chev" aria-hidden="true">›</span></span>{% endif %}
+</a>

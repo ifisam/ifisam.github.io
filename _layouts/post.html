@@ -1,10 +1,23 @@
 ---
 layout: default
 ---
-
-<div class="row g-5 mb-5">
-  <div class="col-md-12">
-    <h1 class="h3 fw-bold border-bottom pb-3 mb-5">{{ page.title }}</h1>
+{% include lang.html %}{% assign cat = page.categories | first | default: "blog" %}
+<article class="post">
+  <div class="measure post-head">
+    <a class="back-link" href="{{ '/writing/' | relative_url }}"><span class="chev" aria-hidden="true">‹</span> {{ t.writing }}</a>
+    <div class="post-meta"><span class="chip chip-{{ cat }}">{{ t[cat] | default: page.label }}</span><span>{{ page.date | date: "%A, %B %-d, %Y" }} · {% include reading-time.html content=content %} {{ t.min_read }}</span></div>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+  </div>
+  <div class="prose measure">
     {{ content }}
   </div>
-</div>
+  <div class="measure post-foot">
+    {% if page.tags.size > 0 %}<div class="chips">{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>{% endif %}
+    <div class="row">
+      {% if page.next %}<a class="nav-card" href="{{ page.next.url | relative_url }}"><span class="small"><span class="chev" aria-hidden="true">‹</span> {{ t.newer }}</span><span class="nav-title">{{ page.next.title }}</span></a>{% endif %}
+      {% if page.previous %}<a class="nav-card" href="{{ page.previous.url | relative_url }}"><span class="small">{{ t.older }} <span class="chev" aria-hidden="true">›</span></span><span class="nav-title">{{ page.previous.title }}</span></a>{% endif %}
+      <a class="nav-card nav-card-dashed" href="https://github.com/{{ site.repository }}/blob/main/{{ page.path }}"><span class="small">{{ t.source_file }}</span><span class="mono">{{ page.path }}</span><span class="small strong">{{ t.edit_on_github }} <span class="chev" aria-hidden="true">›</span></span></a>
+    </div>
+  </div>
+</article>

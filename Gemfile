@@ -1,9 +1,8 @@
 # frozen_string_literal: true
 
+# Same versions GitHub Pages uses, so a local preview matches the live site:
+#   bundle install && bundle exec jekyll serve
 source "https://rubygems.org"
-gemspec
 
-group :jekyll_plugins do
-  gem "jekyll-seo-tag", "~> 2.8"
-  gem "jekyll-sitemap", "~> 1.4"
-end
+gem "github-pages", group: :jekyll_plugins
+gem "webrick"

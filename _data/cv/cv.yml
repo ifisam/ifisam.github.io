@@ -1,0 +1,60 @@
+education:
+- {dates: '04/2025 – present', title: 'MSc Natural Language Processing', place: 'Universität Trier, Germany'}
+- {dates: '02/2015 – 07/2019', title: 'BSc Computer Science and Engineering', place: 'Bangladesh Army University of Science and Technology'}
+
+awards:
+- {dates: '10/2026', title: 'DAAD Prize, Universität Trier', text: 'For academic achievement and intercultural commitment.'}
+- {dates: '06/2025 – 12/2026', title: 'Finance team, FSR CoDiPho', text: 'Student council for Computational Linguistics, Digital Humanities and Phonetics.'}
+- {dates: '05/2025 – 12/2025', title: 'Main speaker, RASt', text: 'Council of international students: housing, onboarding and communication.'}
+
+experience:
+- dates: '06/2026 – present'
+  title: 'Research Assistant'
+  org: 'Computational Linguistics & Digital Humanities, Universität Trier'
+  bullets:
+  - 'Social-media data analysis for a comparative linguistic analysis project'
+  - 'Manages the servers and GPUs used for research'
+  - 'Teaching assistant: Research Case Studies (winter 2026/27), Natural Language Processing (summer 2026)'
+- dates: '10/2025 – 08/2026'
+  title: 'Research Assistant – IT'
+  org: 'Clinical Psychology and Psychotherapy, Universität Trier'
+  bullets:
+  - 'Database operations and backend development with Python and Docker'
+  - 'Deployed Whisper speech recognition to analyse trainee evaluations (DFKI project PsyRAI)'
+- dates: '04/2025 – 03/2026'
+  title: 'Working Student – Industrial Metaverse with GenAI'
+  org: 'Robert Bosch GmbH, Bühl'
+  bullets:
+  - 'Designed and simulated a virtual NPC avatar for shop-floor training'
+  - 'Researched digital twins and metaverse concepts (Meta Quest 3), documented in Confluence and Jira'
+- dates: '09/2024 – 04/2025'
+  title: 'Intern – Industrial Metaverse'
+  org: 'Robert Bosch GmbH, Bühl'
+  bullets:
+  - 'Framed use cases and built a proof of concept with internal and external partners'
+  - 'Built HELA, an XR metahuman learning assistant that holds real-time spoken conversations'
+- dates: '07/2023 – 11/2023'
+  title: 'Research Assistant'
+  org: 'Duale Hochschule Baden-Württemberg Stuttgart'
+  bullets:
+  - 'Developed a regional 3D-AI platform for SMEs in Baden-Württemberg'
+- dates: '06/2023 – 09/2023'
+  title: 'Student Assistant'
+  org: 'HLRS, Universität Stuttgart'
+  bullets:
+  - 'Power BI and Excel visualisations of financial data for 22+ EU stakeholders'
+- dates: '11/2021 – 05/2022'
+  title: 'Management Trainee Officer'
+  org: 'RFL Group, Bangladesh'
+  bullets:
+  - 'Sales dashboards for management reporting'
+  - 'A knowledge base that cut employee onboarding time by 60%'
+  - 'Led a team to a 20% increase in regional sales'
+
+skills: [Python, C++, SQL, PyTorch, NumPy, pandas, Matplotlib, OpenCV, ChromaDB, FastAPI, Docker, AWS, Git, SSH, Linux, Power BI, Jira, Confluence]
+
+languages:
+- {name: 'Bengali', level: 'Native'}
+- {name: 'English', level: 'C1'}
+- {name: 'German', level: 'B1'}
+- {name: 'French', level: 'A1'}

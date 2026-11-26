@@ -1,6 +1,6 @@
 # Interface text for each language. Page content lives in the pages
 # themselves (index.md, de/index.md, ...) and CV entries in _data/cv
-# (English) and _data/cv_de (German).
+# (English) and _data/cv_de (German). Posts are written in English.
 
 en:
   name: English
@@ -9,25 +9,57 @@ en:
   switch_label: "Deutsch"
   switch_title: "Diese Seite auf Deutsch lesen"
   menu:
-    - {name: 'publications', url: '/publications'}
-    - {name: 'cv', url: '/cv'}
-    - {name: 'contact', url: '/contact'}
-  research: "Research"
-  publications: "Publications"
+    - {name: 'Home', url: '/', ref: 'home'}
+    - {name: 'Writing', url: '/writing/', ref: 'writing'}
+    - {name: 'CV', url: '/cv', ref: 'cv'}
+    - {name: 'Publications', url: '/publications', ref: 'publications'}
+    - {name: 'Contact', url: '/contact', ref: 'contact'}
+  appearance: "Appearance"
+  auto: "Auto"
+  day: "Day"
+  night: "Night"
+  eyebrow: "NLP · AI safety · Large Language Models"
+  read_writing: "Read my writing"
+  view_cv: "View CV"
+  now: "Now"
   updates: "Updates"
-  cv: "CV"
+  latest: "latest"
+  newer_update: "Newer update"
+  older_update: "Older update"
+  sky: "Sun & sky"
+  latest_writing: "Latest writing"
+  all_writing: "All writing"
+  elsewhere: "Elsewhere"
+  rss: "RSS feed"
+  writing: "Writing"
+  writing_intro: "Blog posts and learning notes. Each one is a Markdown file on GitHub."
+  all: "All"
+  blog: "Blog"
+  learning: "Learning"
+  archive: "Archive"
+  read: "Read"
+  min_read: "min read"
+  newer: "Newer"
+  older: "Older"
+  source_file: "Source file"
+  edit_on_github: "Edit on GitHub"
+  cv: "Curriculum Vitae"
+  cv_intro: "NLP, AI safety and the systems that keep research running."
   education: "Education"
-  academic_experience: "Academic Experience"
-  voluntary_experience: "Voluntary Experience"
+  experience: "Experience"
+  awards: "Awards & volunteering"
   skills: "Skills"
+  languages: "Languages"
+  publications: "Publications"
+  journal_article: "Journal article"
+  read_pdf: "Read the PDF"
   contact: "Contact"
   email: "Email"
-  office: "Office"
+  post: "Post"
   privacy: "Privacy"
   photo_alt: "Portrait of Iftakharul Islam, NLP researcher at Universität Trier"
-  contact_role: "MSc Student in NLP"
-  contact_department: "Computational Linguistics"
-  contact_address: "Universitätsring 15, 54296 Trier, Germany"
+  best_viewed: "Best viewed in any browser, in any weather."
+  colours: "Colours: Sanzo Wada No."
 
 de:
   name: Deutsch
@@ -36,22 +68,54 @@ de:
   switch_label: "English"
   switch_title: "Read this page in English"
   menu:
-    - {name: 'publikationen', url: '/de/publications'}
-    - {name: 'lebenslauf', url: '/de/cv'}
-    - {name: 'kontakt', url: '/de/contact'}
-  research: "Forschung"
-  publications: "Publikationen"
+    - {name: 'Start', url: '/de/', ref: 'home'}
+    - {name: 'Texte', url: '/writing/', ref: 'writing'}
+    - {name: 'Lebenslauf', url: '/de/cv', ref: 'cv'}
+    - {name: 'Publikationen', url: '/de/publications', ref: 'publications'}
+    - {name: 'Kontakt', url: '/de/contact', ref: 'contact'}
+  appearance: "Darstellung"
+  auto: "Auto"
+  day: "Tag"
+  night: "Nacht"
+  eyebrow: "NLP · KI-Sicherheit · Large Language Models"
+  read_writing: "Zu meinen Texten"
+  view_cv: "Lebenslauf"
+  now: "Aktuell"
   updates: "Neuigkeiten"
+  latest: "neu"
+  newer_update: "Neuere Meldung"
+  older_update: "Ältere Meldung"
+  sky: "Sonne & Himmel"
+  latest_writing: "Neueste Texte"
+  all_writing: "Alle Texte"
+  elsewhere: "Woanders"
+  rss: "RSS-Feed"
+  writing: "Texte"
+  writing_intro: "Blogbeiträge und Lernnotizen (auf Englisch)."
+  all: "Alle"
+  blog: "Blog"
+  learning: "Lernen"
+  archive: "Archiv"
+  read: "Lesen"
+  min_read: "Min. Lesezeit"
+  newer: "Neuer"
+  older: "Älter"
+  source_file: "Quelldatei"
+  edit_on_github: "Auf GitHub bearbeiten"
   cv: "Lebenslauf"
+  cv_intro: "NLP, KI-Sicherheit und die Systeme, die Forschung am Laufen halten."
   education: "Ausbildung"
-  academic_experience: "Berufserfahrung"
-  voluntary_experience: "Ehrenamtliches Engagement"
+  experience: "Berufserfahrung"
+  awards: "Auszeichnungen & Engagement"
   skills: "Kenntnisse"
+  languages: "Sprachen"
+  publications: "Publikationen"
+  journal_article: "Zeitschriftenartikel"
+  read_pdf: "PDF lesen"
   contact: "Kontakt"
   email: "E-Mail"
-  office: "Büro"
+  post: "Post"
   privacy: "Datenschutz"
   photo_alt: "Porträt von Iftakharul Islam, NLP-Forschung an der Universität Trier"
-  contact_role: "Masterstudium Natural Language Processing"
-  contact_department: "Computerlinguistik"
-  contact_address: "Universitätsring 15, 54296 Trier, Deutschland"
+  best_viewed: "Am besten in jedem Browser, bei jedem Wetter."
+  colours: "Farben: Sanzo Wada Nr."

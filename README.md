@@ -1,83 +1,73 @@
-# academic
+# ifisam.github.io
 
-### A Jekyll theme for academia
+Personal website of Iftakharul Islam, built with Jekyll and published by GitHub Pages.
+Push to `main` and the site updates a minute or two later.
 
-![Academic Screenshot](https://raw.githubusercontent.com/LeNPaul/academic/gh-pages/screenshot.png)
+## Write a post
 
-A Jekyll theme designed for academia, although you can use it for almost any other purpose as well:
+1. Create a Markdown file in **`_posts/blog/`** or **`_posts/learning/`**.
+   The name must start with the date: `2026-12-01-my-title.md`.
+   The folder sets the label (Blog or Learning) and the URL.
+2. Start it with:
 
-* Showcase your research interests, publications, your curriculum vitae, the people in your research group, and your contact information.
+   ```markdown
+   ---
+   title: "My title"
+   summary: "One sentence for the post list and the RSS feed."
+   tags: [nlp, notes]
+   ---
 
-* Manage courses that you are teaching.
+   Your text in Markdown…
+   ```
 
-* Provide updates to your students and faulty.
+3. Commit and push. That's it.
 
-For a guide on how to deploy a Jekyll site using GitHub Pages, please check out [this article](https://paulle.ca/jekyll-tutorials/deploy-jekyll-site-github-pages).
+## Photos
 
-If you like my work then please consider supporting me with [Ko-fi](https://ko-fi.com/paulle).
+Put a post's photos in `assets/posts/<date>-<name>/`, then **shrink them and remove their
+GPS location before committing**:
 
-## Installation
-
-### Ruby Gem Method
-
-Add this line to your Jekyll site's `Gemfile`:
-
-```ruby
-gem "academic-jekyll-theme"
+```bash
+python3 scripts/prepare-photos.py assets/posts/2026-12-01-my-trip/
 ```
 
-And add this line to your Jekyll site's `_config.yml`:
+In the post:
 
-```yaml
-theme: academic-jekyll-theme
+```markdown
+![What the photo shows](/assets/posts/2026-12-01-my-trip/one.jpg)
+*Caption: an italic line right under a photo becomes its caption.*
+
+![Left photo](/assets/posts/2026-12-01-my-trip/two.jpg) ![Right photo](/assets/posts/2026-12-01-my-trip/three.jpg)
+*Two photos on the same line sit side by side.*
 ```
 
-And then execute:
+## Updates tile on the home page
 
-    $ bundle
+Add an entry at the top of `_data/changelog.yml` (date, kind, title, text).
 
-Or install it yourself as:
+## Other content
 
-    $ gem install academic-jekyll-theme
+| What | Where |
+|------|-------|
+| Home intro and "Now" tile | `index.md`, `de/index.md` |
+| CV | `_data/cv/cv.yml`, `_data/cv_de/cv.yml` |
+| Publications | `_data/publications.yml` |
+| Social links and email | `_data/settings.yml` |
+| Menu and interface text (EN/DE) | `_data/i18n.yml` |
+| Colours and layout | `assets/css/site.css` |
 
-## Usage
+## How the site behaves
 
-### Layouts
+- **Day/Night:** Auto follows sunrise and sunset in the visitor's time zone (`assets/js/theme.js`).
+  A visitor's own choice lasts until the next sunrise or sunset.
+- **Colours:** white, grey `#808080` and black are fixed. The two accents follow the current
+  weather in Trier (Open-Meteo), using two-colour combinations from Sanzo Wada's
+  *A Dictionary of Color Combinations* (`assets/css/site.css`, `assets/js/site.js`).
+- **RSS:** `/feed.xml` (all), `/feed/blog.xml`, `/feed/learning.xml`.
 
-The following sections describe usage instructions for this Jekyll theme,including available layouts, includes, sass and/or assets.
+## Preview locally
 
-#### Home
-
-The `_layouts/home.html` layout defines the home page for this theme. An introduction to your research group or to yourself can be provided, along with a list of featured publications. There is also a section for providing any updates through posts placed in the `_posts` directory.
-
-#### People
-
-The `_layouts/people.html` layout can be used to showcase and describe people in your research group. People are defined in the `_data/settings.yml` file, and markdown pages for each person with the `_layouts/page.html` layout can be placed in the `people` directory.
-
-#### Publications
-
-The `_layouts/publications.html` layout can be used to showcase selected publications, or the entire catalogue of publications. Direct links to the paper can be used, or a PDF copy of the paper can be served. Publications are defined in the `_data/publications.yml` file, and any PDF files that are served can be placed in the `publications` directory.
-
-#### Courses
-
-The `_layouts/courses.html` layout can be used to showcase courses that were taught in the past or are currently being taught. Courses are defined in the `_data/settings.yml` file, and markdown pages for each course with the `_layouts/page.html` layout can be placed in the `courses` directory. Related course material, such as PDF files, can also be placed in the `courses` directory in a subdirectory with the same name as the corresponding course.
-
-#### CV
-
-The `_layouts/cv.html` layout can be used to showcase a curriculum vitae. The sections of the cv are defined in the `_data/cv` directory, where each section has its own `<section>.yml` file.
-
-#### Contact
-
-The `_layouts/contact.html` layout can be used to provide contact information for the research group or the people that lead the research group. Contact information is defined in the `_data/settings.yml` file.
-
-## Contributing
-
-Bug reports and pull requests are welcome on GitHub at https://github.com/LeNPaul/academic. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
-
-## Development
-
-To set up your environment to develop this theme, run `bundle install`, then run `bundle exec jekyll serve`, and open your browser at `http://localhost:4000`. This starts a Jekyll server using this theme. Make changes to the pages, documents, data, etc. like normal to test this theme's contents. As you make modifications to this theme the site will regenerate and you should see the changes in the browser after a refresh.
-
-## License
-
-The theme is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
+```bash
+bundle install
+bundle exec jekyll serve
+```

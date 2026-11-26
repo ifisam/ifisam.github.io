@@ -1,5 +1,5 @@
-featured:
-- {name: 'Bangla Spell Checker: A State of the Art, BAUST Journal, V.01 (ISSN 2708-9835), Bangladesh', url: 'https://baust.edu.bd/journal/wp-content/uploads/sites/31/2024/01/V1S1_6.pdf'}
-
+# Add new publications at the top.
 index:
-- {name: 'Bangla Spell Checker: A State of the Art, BAUST Journal, V.01 (ISSN 2708-9835), Bangladesh', url: 'https://baust.edu.bd/journal/wp-content/uploads/sites/31/2024/01/V1S1_6.pdf'}
+- title: 'Bangla Spell Checker: A State of the Art'
+  venue: 'BAUST Journal, Vol. 1 (ISSN 2708-9835), Bangladesh'
+  url: 'https://baust.edu.bd/journal/wp-content/uploads/sites/31/2024/01/V1S1_6.pdf'

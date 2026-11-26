@@ -7,29 +7,32 @@ title: "Datenschutz"
 description: "Datenschutzhinweise für die persönliche Website von Iftakharul Islam."
 ---
 
-Dies ist eine persönliche akademische Website. Sie verwendet keine Cookies, keine Analyse- oder Tracking-Dienste und keine eingebetteten Inhalte von Drittanbietern. Es gibt keine Formulare, über die Daten erhoben werden.
+Dies ist eine persönliche akademische Website. Sie verwendet keine Cookies, keine Analyse- oder Tracking-Dienste, und es gibt keine Formulare, über die Daten erhoben werden.
 
 ## Verantwortlich
-{: .h5 .fw-bold .mt-4}
 
-Iftakharul Islam, Universität Trier, Universitätsring 15, 54296 Trier, Deutschland. E-Mail: [s2ifisla@uni-trier.de](mailto:s2ifisla@uni-trier.de)
+Iftakharul Islam, Fach Computerlinguistik und Digital Humanities, Raum B317, Universität Trier, Universitätsring 15, 54296 Trier, Deutschland. E-Mail: [mail.iftakharul@gmail.com](mailto:mail.iftakharul@gmail.com)
 
 ## Hosting
-{: .h5 .fw-bold .mt-4}
 
 Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. Beim Aufruf einer Seite kann GitHub technische Daten wie Ihre IP-Adresse protokollieren, um die Website auszuliefern und abzusichern. Diese Daten können in den USA verarbeitet werden. Ich habe keinen Zugriff auf diese Protokolle. Weitere Informationen finden Sie in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
-## Links zu anderen Websites
-{: .h5 .fw-bold .mt-4}
+## Farben nach dem Wetter
 
-Links zu Diensten wie GitHub, LinkedIn oder Verlagen führen zu Angeboten mit eigenen Datenschutzbestimmungen. Daten werden erst übertragen, wenn Sie einem Link folgen.
+Die Akzentfarben der Website richten sich nach dem aktuellen Wetter in Trier. Dazu fragt Ihr Browser das Wetter bei [Open-Meteo](https://open-meteo.com/) für die festen Koordinaten von Trier ab. Ihr Standort wird nicht übermittelt, wie bei jeder Anfrage im Web wird aber Ihre IP-Adresse an Open-Meteo übertragen. Siehe die [Nutzungsbedingungen und Datenschutzhinweise von Open-Meteo](https://open-meteo.com/en/terms). Das Ergebnis wird bis zu einer Stunde im Sitzungsspeicher Ihres Browsers gehalten und beim Schließen des Tabs gelöscht.
+
+## Tag und Nacht
+
+Die Einstellung „Auto“ berechnet Sonnenauf- und -untergang aus der Zeitzone Ihres Browsers, vollständig in Ihrem Browser. Wählen Sie selbst „Tag“ oder „Nacht“, wird diese Wahl bis zum nächsten Sonnenauf- oder -untergang im lokalen Speicher Ihres Browsers gespeichert. Es werden keine Daten übertragen.
+
+## Links zu anderen Websites
+
+Links zu Diensten wie GitHub, LinkedIn, Bluesky oder Verlagen führen zu Angeboten mit eigenen Datenschutzbestimmungen. Daten werden erst übertragen, wenn Sie einem Link folgen.
 
 ## E-Mail
-{: .h5 .fw-bold .mt-4}
 
 Wenn Sie mir eine E-Mail schreiben, verwende ich Ihre Nachricht und Adresse nur, um Ihnen zu antworten.
 
 ## Ihre Rechte
-{: .h5 .fw-bold .mt-4}
 
 Nach der DSGVO haben Sie das Recht auf Auskunft, Berichtigung und Löschung Ihrer personenbezogenen Daten, auf Einschränkung der Verarbeitung, auf Widerspruch sowie auf Beschwerde bei einer Datenschutzaufsichtsbehörde. Wenden Sie sich dazu per E-Mail an mich.

@@ -2,29 +2,78 @@
 layout: default
 ---
 {% include lang.html %}
-
-<div class="row g-5 mb-5">
-  <div class="col-md-6">
-    <h2 class="h3 fw-bold">{{ t.research }}</h2>
-    {{ content }}
+<div class="stack">
+  <div class="row">
+    <section class="tile tile-wide hero">
+      {% include marker.html text=t.eyebrow %}
+      <h1 class="hero-title">{{ page.greeting }}</h1>
+      <div class="hero-text">{{ content }}</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ '/writing/' | relative_url }}">{{ t.read_writing }}</a>
+        <a class="btn btn-secondary" href="{{ t.menu[2].url | relative_url }}">{{ t.view_cv }} <span class="chev" aria-hidden="true">›</span></a>
+      </div>
+    </section>
+    <section class="tile tile-photo">
+      <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="{{ t.photo_alt }}" width="640" height="640">
+    </section>
   </div>
-  <div class="col-md-6">
-    <picture>
-      <source srcset="{{ site.github.url }}/assets/img/profile.webp" type="image/webp">
-      <img src="{{ site.github.url }}/assets/img/profile.jpg" alt="{{ t.photo_alt }}" width="640" height="640" class="img-fluid" fetchpriority="high">
-    </picture>
+
+  <div class="row">
+    <section class="tile tile-soft">
+      {% include marker.html text=t.now %}
+      <div class="tile-headline">{{ page.now_title }}</div>
+      <p>{{ page.now_text }}</p>
+    </section>
+
+    {% assign updates = site.data.changelog %}
+    <section class="tile tile-accent updates" aria-label="{{ t.updates }}" data-updates>
+      <div class="tile-top">
+        <div class="eyebrow"><span class="marker marker-ink" aria-hidden="true"></span>{{ t.updates }}</div>
+        <span class="updates-pos" data-updates-pos>1 / {{ updates.size }}</span>
+      </div>
+      <ol class="updates-list">
+        {% for u in updates %}
+        <li data-update{% unless forloop.first %} hidden{% endunless %}>
+          <div class="update-tags"><span class="version">v{{ u.date | replace: "-", "." }}</span><span class="kind">{{ u.kind }}</span>{% if forloop.first %}<span class="latest">{{ t.latest }}</span>{% endif %}</div>
+          <div class="update-title">{{ u.title }}</div>
+          <p>{{ u.text }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="updates-nav" data-updates-nav hidden>
+        <div class="dots" aria-hidden="true">{% for u in updates %}<span class="dot{% if forloop.first %} on{% endif %}"></span>{% endfor %}</div>
+        <div class="arrows">
+          <button type="button" class="round" data-updates-prev aria-label="{{ t.newer_update }}">‹</button>
+          <button type="button" class="round round-ink" data-updates-next aria-label="{{ t.older_update }}">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tile sky" data-sky>
+      {% include marker.html text=t.sky %}
+      <div class="big-number" data-sun-time>—</div>
+      <p data-sun-line></p>
+      <p class="small" data-mode-line></p>
+      <div class="wx-line"><span class="swatches" aria-hidden="true"><span class="sw sw-a"></span><span class="sw sw-b"></span></span><span class="small" data-wx-line></span></div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="tile tile-wide">
+      <div class="tile-top">
+        {% include marker.html text=t.latest_writing %}
+        <a class="text-link" href="{{ '/writing/' | relative_url }}">{{ t.all_writing }} <span class="chev" aria-hidden="true">›</span></a>
+      </div>
+      <div class="post-rows">
+        {% for post in site.posts limit: 4 %}{% include post-card.html post=post variant="post-row" %}{% endfor %}
+      </div>
+    </section>
+    <section class="tile">
+      {% include marker.html text=t.elsewhere %}
+      <div class="link-rows">
+        {% for item in site.data.settings.social %}<a href="{{ item.link }}" rel="me"><span>{% if item.name == "Email" %}{{ t.email }}{% else %}{{ item.name }}{% endif %}</span><span class="chev" aria-hidden="true">›</span></a>{% endfor %}
+        <a href="{{ '/feed.xml' | relative_url }}"><span>{{ t.rss }}</span><span class="chev" aria-hidden="true">›</span></a>
+      </div>
+    </section>
   </div>
 </div>
-
-{% include publications.html %}
-
-{% if site.posts.size > 0 %}
-<div class="row g-5 mb-5">
-  <div class="col-md-12">
-    <h2 class="h3 fw-bold border-bottom pb-3 mb-5">{{ t.updates }}</h2>
-    {% for post in site.posts %}
-      <p><a href="{{ site.github.url }}/{{ post.url }}">{{ post.title }}</a> - {{ post.date | date: "%B %-d, %Y" }}</p>
-    {% endfor %}
-  </div>
-</div>
-{% endif %}

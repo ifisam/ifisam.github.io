@@ -1,7 +1,16 @@
 ---
 layout: default
 ---
-
-{{ content }}
-
-{% include publications.html %}
+{% include lang.html %}
+<div class="stack-lg">
+  <h1 class="page-title">{{ t.publications }}</h1>
+  {% for pub in site.data.publications.index %}
+  <section class="tile">
+    {% include marker.html text=t.journal_article %}
+    <div class="tile-headline">{{ pub.title }}</div>
+    <div>{{ pub.venue }}</div>
+    <a class="text-link" href="{{ pub.url }}">{{ t.read_pdf }} <span class="chev" aria-hidden="true">›</span></a>
+  </section>
+  {% endfor %}
+  {{ content }}
+</div>

@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /feed/learning.xml
+sitemap: false
+---
+{% include atom.xml cat="learning" label="Learning" %}
