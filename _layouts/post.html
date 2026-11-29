@@ -17,7 +17,6 @@ layout: default
     <div class="row">
       {% if page.next %}<a class="nav-card" href="{{ page.next.url | relative_url }}"><span class="small"><span class="chev" aria-hidden="true">‹</span> {{ t.newer }}</span><span class="nav-title">{{ page.next.title }}</span></a>{% endif %}
       {% if page.previous %}<a class="nav-card" href="{{ page.previous.url | relative_url }}"><span class="small">{{ t.older }} <span class="chev" aria-hidden="true">›</span></span><span class="nav-title">{{ page.previous.title }}</span></a>{% endif %}
-      <a class="nav-card nav-card-dashed" href="https://github.com/{{ site.repository }}/blob/main/{{ page.path }}"><span class="small">{{ t.source_file }}</span><span class="mono">{{ page.path }}</span><span class="small strong">{{ t.edit_on_github }} <span class="chev" aria-hidden="true">›</span></span></a>
     </div>
   </div>
 </article>

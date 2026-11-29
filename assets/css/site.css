@@ -112,6 +112,9 @@ img { max-width: 100%; height: auto; }
 .round { font: inherit; font-size: 20px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #000; background: transparent; color: #000; cursor: pointer; }
 .round-ink { background: #000; color: #FFF; }
 
+.sun-what { font-size: 13px; font-weight: 600; }
+.link-button { font: inherit; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer; text-decoration: underline; text-decoration-color: var(--a); text-underline-offset: 3px; }
+.link-button[hidden] { display: none; }
 .big-number { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
 .sky .small { color: var(--meta); }
 .wx-now { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }

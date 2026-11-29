@@ -51,8 +51,10 @@ layout: default
 
     <section class="tile sky" data-sky>
       {% include marker.html text=t.sky %}
+      <div class="sun-what" data-sun-what>{{ t.next_sun }}</div>
       <div class="big-number" data-sun-time>—</div>
       <p data-sun-line></p>
+      <p class="small"><span data-sun-place></span> <button type="button" class="link-button" data-locate hidden>{{ t.use_location }}</button></p>
       <p class="small" data-mode-line></p>
       <div class="wx-now" data-wx-now hidden>
         <span class="wx-icon" aria-hidden="true">{% include wx-icons.html %}</span>

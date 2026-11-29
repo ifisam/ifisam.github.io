@@ -23,7 +23,7 @@ Die Akzentfarben der Website richten sich nach dem aktuellen Wetter in Trier. Da
 
 ## Tag und Nacht
 
-Die Einstellung „Auto“ berechnet Sonnenauf- und -untergang aus der Zeitzone Ihres Browsers, vollständig in Ihrem Browser. Wählen Sie selbst „Tag“ oder „Nacht“, wird diese Wahl bis zum nächsten Sonnenauf- oder -untergang im lokalen Speicher Ihres Browsers gespeichert. Es werden keine Daten übertragen.
+Die Einstellung „Auto“ berechnet Sonnenauf- und -untergang aus der Zeitzone Ihres Browsers, vollständig in Ihrem Browser. Dabei wird die Hauptstadt Ihrer Zeitzone verwendet (für ganz Deutschland ist das Berlin), die Zeiten können also um bis zu etwa eine Stunde abweichen. Klicken Sie auf „Meinen genauen Standort verwenden“, fragt Ihr Browser nach Ihrer Erlaubnis, und die Website berechnet Sonnenauf- und -untergang aus Ihrer auf etwa 10 km gerundeten Position. Die gerundete Position wird im lokalen Speicher Ihres Browsers gespeichert und nie übertragen. Wählen Sie selbst „Tag“ oder „Nacht“, wird diese Wahl bis zum nächsten Sonnenauf- oder -untergang im lokalen Speicher Ihres Browsers gespeichert. Es werden keine Daten übertragen.
 
 ## Links zu anderen Websites
 

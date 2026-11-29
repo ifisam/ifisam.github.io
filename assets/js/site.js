@@ -10,7 +10,13 @@
       picked: function (m, w) { return 'You picked ' + m + '. Auto takes over again at ' + w + '.'; },
       wx: function (label, temp, no, a, b) { return 'Trier now: ' + label + (temp != null ? ', ' + temp + ' °C' : '') + ', so the colours are Wada No. ' + no + ', ' + a + ' and ' + b + '.'; },
       wxDefault: function (no, a, b) { return 'Colours: Wada No. ' + no + ', ' + a + ' and ' + b + '. Checking the weather in Trier…'; },
-      sunrise: 'sunrise', sunset: 'sunset', dayW: 'day', nightW: 'night'
+      sunrise: 'sunrise', sunset: 'sunset', dayW: 'day', nightW: 'night',
+      nextRise: 'Next sunrise', nextSet: 'Next sunset',
+      inTime: function (h, m) { return 'In ' + (h ? h + ' h ' : '') + m + ' min'; },
+      then: ' — then the site turns ',
+      forCity: function (c) { return 'Calculated for ' + c + ', the main city of your time zone.'; },
+      forYou: 'Calculated for your location.', useTz: 'Use my time zone instead', useLoc: 'Use my exact location',
+      locating: 'Finding your location…', locFail: 'Location not available, so the time zone is used.'
     },
     de: {
       day: 'Es ist Tag', night: 'Es ist Nacht', in: ' in ', next: '. Nächster ', turns: ' — die Seite wird ', dark: 'dunkel', light: 'hell',
@@ -18,7 +24,13 @@
       picked: function (m, w) { return 'Du hast ' + m + ' gewählt. Ab dem nächsten ' + w + ' gilt wieder Auto.'; },
       wx: function (label, temp, no, a, b) { return 'Trier gerade: ' + label + (temp != null ? ', ' + temp + ' °C' : '') + ', daher die Farben Wada Nr. ' + no + ', ' + a + ' und ' + b + '.'; },
       wxDefault: function (no, a, b) { return 'Farben: Wada Nr. ' + no + ', ' + a + ' und ' + b + '. Das Wetter in Trier wird abgefragt …'; },
-      sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', dayW: 'Tag', nightW: 'Nacht'
+      sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', dayW: 'Tag', nightW: 'Nacht',
+      nextRise: 'Nächster Sonnenaufgang', nextSet: 'Nächster Sonnenuntergang',
+      inTime: function (h, m) { return 'In ' + (h ? h + ' Std. ' : '') + m + ' Min.'; },
+      then: ' – dann wird die Seite ',
+      forCity: function (c) { return 'Berechnet für ' + c + ', die Hauptstadt deiner Zeitzone.'; },
+      forYou: 'Berechnet für deinen Standort.', useTz: 'Stattdessen Zeitzone verwenden', useLoc: 'Meinen genauen Standort verwenden',
+      locating: 'Standort wird ermittelt …', locFail: 'Standort nicht verfügbar, daher wird die Zeitzone verwendet.'
     }
   }[lang];
 
@@ -57,9 +69,42 @@
     var mode = st.choice ? st.choice.mode : 'auto';
     $$('[data-theme-switch] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
     var s = st.sun, what = s.what === 'sunrise' ? T.sunrise : s.what === 'sunset' ? T.sunset : s.what;
+    set('[data-sun-what]', s.what === 'sunrise' ? T.nextRise : s.what === 'sunset' ? T.nextSet : what);
     set('[data-sun-time]', s.at ? hm(s.at) : '—');
-    set('[data-sun-line]', (s.isDay ? T.day : T.night) + (s.city ? T.in + s.city : '') + T.next + what + T.turns + (s.isDay ? T.dark : T.light) + '.');
+    if (s.at) {
+      var mins = Math.max(0, Math.round((s.at.getTime() - Date.now()) / 60000));
+      set('[data-sun-line]', T.inTime(Math.floor(mins / 60), mins % 60) + T.then + (s.isDay ? T.dark : T.light) + '.');
+    } else {
+      set('[data-sun-line]', s.isDay ? T.day : T.night);
+    }
+    if (!locating) set('[data-sun-place]', s.exact ? T.forYou : (s.city ? T.forCity(s.city) : ''));
+    var lb = $('[data-locate]');
+    if (lb && navigator.geolocation) { lb.hidden = locating; lb.textContent = s.exact ? T.useTz : T.useLoc; }
     set('[data-mode-line]', st.choice ? T.picked(st.theme === 'day' ? T.dayW : T.nightW, what) : T.auto);
+  }
+  // Optional: the visitor's own position, rounded to ~10 km, kept only in this browser.
+  var locating = false;
+  var locBtn = $('[data-locate]');
+  if (locBtn && navigator.geolocation) {
+    locBtn.addEventListener('click', function () {
+      if (window.SiteTheme.sun(Date.now()).exact) {
+        try { localStorage.removeItem('sun-place'); } catch (e) {}
+        render();
+        return;
+      }
+      locating = true; set('[data-sun-place]', T.locating); render();
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        try {
+          localStorage.setItem('sun-place', JSON.stringify({
+            lat: Math.round(pos.coords.latitude * 10) / 10,
+            lon: Math.round(pos.coords.longitude * 10) / 10
+          }));
+        } catch (e) {}
+        locating = false; render();
+      }, function () {
+        locating = false; render(); set('[data-sun-place]', T.locFail);
+      }, { maximumAge: 3600000, timeout: 15000 });
+    });
   }
   $$('[data-theme-switch] button').forEach(function (b) {
     b.addEventListener('click', function () {

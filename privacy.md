@@ -22,7 +22,7 @@ The site's accent colours change with the current weather in Trier. To find out 
 
 ## Day and night
 
-The Auto setting works out sunrise and sunset from your browser's time zone, entirely in your browser. If you choose Day or Night yourself, that choice is saved in your browser's local storage until the next sunrise or sunset. Nothing is sent anywhere.
+The Auto setting works out sunrise and sunset from your browser's time zone, entirely in your browser. It uses the main city of your time zone (for all of Germany, that is Berlin), so times can be off by up to about an hour. If you click "Use my exact location", your browser asks for permission and the site uses your position, rounded to about 10 km, to work out sunrise and sunset. The rounded position is saved in your browser's local storage; it is never sent anywhere. If you choose Day or Night yourself, that choice is saved in your browser's local storage until the next sunrise or sunset. Nothing is sent anywhere.
 
 ## Links to other websites
 
