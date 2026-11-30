@@ -1,7 +1,5 @@
-social:
-- {name: 'GitHub', link: 'https://github.com/ifisam'}
-- {name: 'LinkedIn', link: 'https://linkedin.com/in/iftakharul-islam'}
-- {name: 'Bluesky', link: 'https://bsky.app/profile/ifisam.bsky.social'}
-- {name: 'Email', link: 'mailto:mail.iftakharul@gmail.com'}
-
 email: mail.iftakharul@gmail.com
+orcid: https://orcid.org/0009-0004-9798-2991
+github: https://github.com/ifisam
+linkedin: https://linkedin.com/in/iftakharul-islam
+bluesky: https://bsky.app/profile/ifisam.bsky.social

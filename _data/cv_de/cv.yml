@@ -51,6 +51,17 @@ experience:
   - 'Eine Wissensdatenbank, die die Einarbeitungszeit um 60 % verkürzte'
   - 'Leitung eines Teams, das den regionalen Umsatz um 20 % steigerte'
 
+projects:
+- dates: '2025 – 2026'
+  title: 'Spracherkennung für die klinische Ausbildung'
+  text: 'Einsatz von Whisper zur Transkription und Auswertung von Trainee-Evaluationen im DFKI-Projekt PsyRAI, Universität Trier.'
+- dates: '2024 – 2025'
+  title: 'HELA, ein XR-Lernassistent'
+  text: 'Ein Metahuman-Lernassistent in Extended Reality, der gesprochene Echtzeit-Gespräche mit Lernenden führt, entwickelt bei der Robert Bosch GmbH.'
+- dates: '2023'
+  title: 'Regionale 3D-KI-Plattform'
+  text: 'Eine 3D-KI-Plattform für kleine und mittlere Unternehmen in Baden-Württemberg, an der DHBW Stuttgart.'
+
 skills: [Python, C++, SQL, PyTorch, NumPy, pandas, Matplotlib, OpenCV, ChromaDB, FastAPI, Docker, AWS, Git, SSH, Linux, Power BI, Jira, Confluence]
 
 languages:

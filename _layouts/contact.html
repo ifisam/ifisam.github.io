@@ -2,16 +2,14 @@
 layout: default
 ---
 {% include lang.html %}
-<div class="stack-lg">
+{% assign s = site.data.settings %}
+<div class="stack">
   <h1 class="page-title">{{ t.contact }}</h1>
-  <div class="row">
-    <a class="tile tile-soft tile-link" href="mailto:{{ site.data.settings.email }}">
-      <span class="eyebrow">{{ t.email }}</span>
-      <span class="tile-headline break">{{ site.data.settings.email }}</span>
-    </a>
-    <section class="tile">
-      <span class="eyebrow">{{ t.post }}</span>
-      <address class="address">{{ content }}</address>
-    </section>
-  </div>
+  <section class="section">
+    <div class="entries">
+      <div class="entry"><div class="entry-date">{{ t.email }}</div><div class="entry-body"><a href="mailto:{{ s.email }}">{{ s.email }}</a></div></div>
+      <div class="entry"><div class="entry-date">{{ t.post }}</div><div class="entry-body"><address class="address">{{ content }}</address></div></div>
+      <div class="entry"><div class="entry-date">{{ t.elsewhere }}</div><div class="entry-body"><p><a href="{{ s.orcid }}" rel="me">ORCID</a>, <a href="{{ s.github }}" rel="me">GitHub</a>, <a href="{{ s.linkedin }}" rel="me">LinkedIn</a>, <a href="{{ s.bluesky }}" rel="me">Bluesky</a></p></div></div>
+    </div>
+  </section>
 </div>

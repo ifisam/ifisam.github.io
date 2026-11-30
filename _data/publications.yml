@@ -1,5 +1,13 @@
 # Add new publications at the top.
+# authors: list everyone in order; your own name is set in bold automatically.
+# year: leave empty ('') if unknown; it is then left out of the citation.
 index:
-- title: 'Bangla Spell Checker: A State of the Art'
-  venue: 'BAUST Journal, Vol. 1 (ISSN 2708-9835), Bangladesh'
+- key: islam-bangla-spell-checker
+  title: 'Bangla Spell Checker: A State of the Art'
+  authors: ['Iftakharul Islam']
+  journal: 'BAUST Journal'
+  volume: '1'
+  number: '1'
+  year: ''
+  issn: '2708-9835'
   url: 'https://baust.edu.bd/journal/wp-content/uploads/sites/31/2024/01/V1S1_6.pdf'

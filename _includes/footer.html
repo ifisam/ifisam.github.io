@@ -1,10 +1,8 @@
+{% assign contact_page = site.pages | where: "ref", "contact" | where: "lang", lang | first %}
 {% assign privacy_page = site.pages | where: "ref", "privacy" | where: "lang", lang | first %}
 <footer class="site-footer">
-  <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}{% if privacy_page %} · <a href="{{ privacy_page.url | relative_url }}">{{ t.privacy }}</a>{% endif %}</span>
-  <span class="badges" aria-hidden="true">
-    <span class="badge"><span>MARKDOWN</span><span>INSIDE</span></span>
-    <span class="badge"><span>RSS</span><span>FEED</span></span>
-    <span class="badge"><span>NO</span><span>COOKIES</span></span>
-  </span>
-  <span>{{ t.best_viewed }} {{ t.colours }} 25.</span>
+  <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+  {% if contact_page %}<a href="{{ contact_page.url | relative_url }}">{{ t.contact }}</a>{% endif %}
+  {% if privacy_page %}<a href="{{ privacy_page.url | relative_url }}">{{ t.privacy }}</a>{% endif %}
+  <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
 </footer>

@@ -51,6 +51,17 @@ experience:
   - 'A knowledge base that cut employee onboarding time by 60%'
   - 'Led a team to a 20% increase in regional sales'
 
+projects:
+- dates: '2025 – 2026'
+  title: 'Speech recognition for clinical training'
+  text: 'Deployed Whisper to transcribe and analyse trainee evaluations for the DFKI project PsyRAI, Universität Trier.'
+- dates: '2024 – 2025'
+  title: 'HELA, an XR learning assistant'
+  text: 'A metahuman learning assistant in extended reality that holds real-time spoken conversations with trainees, built at Robert Bosch GmbH.'
+- dates: '2023'
+  title: 'Regional 3D-AI platform'
+  text: 'A 3D-AI platform for small and medium-sized companies in Baden-Württemberg, at DHBW Stuttgart.'
+
 skills: [Python, C++, SQL, PyTorch, NumPy, pandas, Matplotlib, OpenCV, ChromaDB, FastAPI, Docker, AWS, Git, SSH, Linux, Power BI, Jira, Confluence]
 
 languages:

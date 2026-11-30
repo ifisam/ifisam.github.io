@@ -3,20 +3,19 @@ layout: default
 ---
 {% include lang.html %}{% assign cat = page.categories | first | default: "blog" %}
 <article class="post">
-  <div class="measure post-head">
-    <a class="back-link" href="{{ '/writing/' | relative_url }}"><span class="chev" aria-hidden="true">‹</span> {{ t.writing }}</a>
-    <div class="post-meta"><span class="chip chip-{{ cat }}">{{ t[cat] | default: page.label }}</span><span>{{ page.date | date: "%A, %B %-d, %Y" }} · {% include reading-time.html content=content %} {{ t.min_read }}</span></div>
+  <header class="post-head">
+    <p class="post-meta"><a href="{{ '/writing/' | relative_url }}">{{ t.writing }}</a> · {{ t[cat] | default: page.label }} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time> · {% include reading-time.html content=content %} {{ t.min_read }}</p>
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
-  </div>
-  <div class="prose measure">
+  </header>
+  <div class="prose">
     {{ content }}
   </div>
-  <div class="measure post-foot">
-    {% if page.tags.size > 0 %}<div class="chips">{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>{% endif %}
-    <div class="row">
-      {% if page.next %}<a class="nav-card" href="{{ page.next.url | relative_url }}"><span class="small"><span class="chev" aria-hidden="true">‹</span> {{ t.newer }}</span><span class="nav-title">{{ page.next.title }}</span></a>{% endif %}
-      {% if page.previous %}<a class="nav-card" href="{{ page.previous.url | relative_url }}"><span class="small">{{ t.older }} <span class="chev" aria-hidden="true">›</span></span><span class="nav-title">{{ page.previous.title }}</span></a>{% endif %}
-    </div>
-  </div>
+  {% if page.tags.size > 0 %}<p class="tags">{% for tag in page.tags %}#{{ tag }}{% unless forloop.last %} {% endunless %}{% endfor %}</p>{% endif %}
+  {% if page.next or page.previous %}
+  <nav class="post-nav" aria-label="{{ t.more_posts }}">
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span class="label">{{ t.newer }}</span><span class="title">{{ page.next.title }}</span></a>{% endif %}
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span class="label">{{ t.older }}</span><span class="title">{{ page.previous.title }}</span></a>{% endif %}
+  </nav>
+  {% endif %}
 </article>

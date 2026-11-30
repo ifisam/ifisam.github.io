@@ -41,27 +41,27 @@ In the post:
 *Two photos on the same line sit side by side.*
 ```
 
-## Updates tile on the home page
-
-Add an entry at the top of `_data/changelog.yml` (date, kind, title, text).
-
 ## Other content
 
 | What | Where |
 |------|-------|
-| Home intro and "Now" tile | `index.md`, `de/index.md` |
-| CV | `_data/cv/cv.yml`, `_data/cv_de/cv.yml` |
-| Publications | `_data/publications.yml` |
-| Social links and email | `_data/settings.yml` |
+| Home: greeting, role line, bio, research interests | `index.md`, `de/index.md` |
+| CV, including projects | `_data/cv/cv.yml`, `_data/cv_de/cv.yml` |
+| Publications (authors, journal, year, BibTeX) | `_data/publications.yml` |
+| Email, ORCID, GitHub, LinkedIn, Bluesky | `_data/settings.yml` |
 | Menu and interface text (EN/DE) | `_data/i18n.yml` |
-| Colours and layout | `assets/css/site.css` |
+| Layout and type | `assets/css/site.css` |
+
+## CV as PDF
+
+The "CV (PDF)" links point to `assets/cv/`. After changing the CV, preview the site
+locally and run `sh scripts/build-cv-pdf.sh` to print both PDFs again, then commit them.
 
 ## How the site behaves
 
-- **Day/Night:** Auto follows the visitor's device light/dark setting (`assets/js/theme.js`).
-  A visitor's own choice is remembered in their browser.
-- **Colours:** white, grey `#808080` and black are fixed. The two accents are combination
-  No. 25 from Sanzo Wada's *A Dictionary of Color Combinations* (`assets/css/site.css`).
+- **Light/dark:** follows the visitor's device; the moon/sun icon flips it, and flipping
+  back to the device's setting forgets the choice (`assets/js/theme.js`, `assets/js/site.js`).
+- **Colours:** black and white only; grey is used for secondary text and hairlines.
 - **RSS:** `/feed.xml` (all), `/feed/blog.xml`, `/feed/learning.xml`.
 
 ## Preview locally

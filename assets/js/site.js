@@ -1,26 +1,30 @@
-/* Day/Night switch, the Updates tile and the Writing filter.
+/* Light/dark toggle, the typed greeting and the Writing filter.
    Everything still works without JavaScript; this only adds the extras. */
 (function () {
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
-  function set(sel, text) { var el = $(sel); if (el) el.textContent = text; }
 
-  // ---- Day / Night ----
+  // ---- Light / dark ----
+  // Follows the device until the visitor flips it. Flipping back to what the
+  // device wants forgets the choice, so the site follows the device again.
+  var toggle = $('[data-theme-toggle]');
+  var media = window.SiteTheme.media;
   function render() {
-    var st = window.SiteTheme.apply();
-    var mode = st.choice ? st.choice.mode : 'auto';
-    $$('[data-theme-switch] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+    var theme = window.SiteTheme.apply().theme;
+    if (toggle) toggle.setAttribute('aria-label', theme === 'night' ? toggle.dataset.labelLight : toggle.dataset.labelDark);
   }
-  $$('[data-theme-switch] button').forEach(function (b) {
-    b.addEventListener('click', function () {
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+      var device = media && media.matches ? 'night' : 'day';
       try {
-        if (b.dataset.mode === 'auto') localStorage.removeItem('theme-choice');
-        else localStorage.setItem('theme-choice', JSON.stringify({ mode: b.dataset.mode }));
+        if (next === device) localStorage.removeItem('theme-choice');
+        else localStorage.setItem('theme-choice', JSON.stringify({ mode: next }));
       } catch (e) {}
       render();
     });
-  });
-  var media = window.SiteTheme.media;
+  }
   if (media) {
     if (media.addEventListener) media.addEventListener('change', render);
     else if (media.addListener) media.addListener(render);
@@ -65,24 +69,6 @@
     }
   }
 
-  // ---- Updates tile ----
-  var box = $('[data-updates]');
-  if (box) {
-    var items = $$('[data-update]', box), dots = $$('.dot', box), i = 0;
-    var nav = $('[data-updates-nav]', box);
-    if (items.length > 1 && nav) {
-      nav.hidden = false;
-      var show = function (k) {
-        i = (k + items.length) % items.length;
-        items.forEach(function (el, n) { el.hidden = n !== i; });
-        dots.forEach(function (d, n) { d.classList.toggle('on', n === i); });
-        set('[data-updates-pos]', (i + 1) + ' / ' + items.length);
-      };
-      $('[data-updates-next]', box).addEventListener('click', function () { show(i + 1); });
-      $('[data-updates-prev]', box).addEventListener('click', function () { show(i - 1); });
-    }
-  }
-
   // ---- Writing filter ----
   var filter = $('[data-filter]');
   if (filter) {
@@ -90,8 +76,8 @@
     $$('button', filter).forEach(function (b) {
       b.addEventListener('click', function () {
         $$('button', filter).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        $$('[data-posts] [data-cat]').forEach(function (card) {
-          card.hidden = b.dataset.cat !== 'all' && card.dataset.cat !== b.dataset.cat;
+        $$('[data-posts] [data-cat]').forEach(function (row) {
+          row.hidden = b.dataset.cat !== 'all' && row.dataset.cat !== b.dataset.cat;
         });
       });
     });
