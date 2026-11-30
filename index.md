@@ -2,7 +2,7 @@
 lang: en
 ref: home
 layout: home
-greeting: "Hello, I am Iftakharul."
+greeting: "Hello, I am Iftakharul"
 now_title: "Research Assistant, CL & DH"
 now_text: "Universität Trier. Social-media data analysis, the group's GPU servers, and teaching Research Case Studies."
 ---

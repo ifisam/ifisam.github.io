@@ -1,10 +1,10 @@
 /* ifisam.github.io
    White #FFFFFF, grey #808080 and black #000000 never change.
-   The two accents (--a, --b) follow the weather in Trier; each pair is a
-   two-colour combination from Sanzo Wada's "A Dictionary of Color Combinations". */
+   The two accents (--a, --b) are combination No. 25 from Sanzo Wada's
+   "A Dictionary of Color Combinations": Etruscan Red and Nile Blue. */
 
 :root {
-  --a: #c55347; --b: #bce4e5;                 /* No. 25, partly cloudy (default) */
+  --a: #c55347; --b: #bce4e5;
   --bg: #FFFFFF; --fg: #000000; --meta: #000000; --line: #808080;
   --code-bg: var(--b); --code-fg: #000000;
   --radius: 24px;
@@ -12,14 +12,6 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
-:root[data-wx="clear"]  { --a: #0093a5; --b: #ffefae; }  /* No. 99 Cerulian Blue · Pale Lemon Yellow */
-:root[data-wx="partly"] { --a: #c55347; --b: #bce4e5; }  /* No. 25 Etruscan Red · Nile Blue */
-:root[data-wx="cloudy"] { --a: #f37f94; --b: #b6bfc1; }  /* No. 34 Eosine Pink · Neutral Gray */
-:root[data-wx="fog"]    { --a: #a2b0ad; --b: #ebd3a2; }  /* No. 11 Mineral Gray · Ivory Buff */
-:root[data-wx="rain"]   { --a: #84875e; --b: #97acc8; }  /* No. 29 Krongbergs Green · Salvia Blue */
-:root[data-wx="snow"]   { --a: #00978d; --b: #a5c8d1; }  /* No. 54 Benzol Green · Light Glaucous Blue */
-:root[data-wx="storm"]  { --a: #9a72aa; --b: #fdc57e; }  /* No. 23 Light Mauve · Cinnamon Buff */
-
 :root[data-theme="night"] {
   --bg: #000000; --fg: #FFFFFF; --meta: #808080;
   --code-bg: #000000; --code-fg: var(--b);
@@ -84,6 +76,16 @@ img { max-width: 100%; height: auto; }
 /* Home */
 .hero { padding: 40px; gap: 18px; }
 .hero-title { margin: 0; font-size: clamp(36px, 6vw, 52px); line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; }
+
+/* Typed greeting: hidden until site.js takes over, shown anyway after 1.5 s */
+.js .hero-title[data-typing]:not(.typing) { visibility: hidden; animation: typing-fallback 0s 1.5s forwards; }
+@keyframes typing-fallback { to { visibility: visible; } }
+.hero-title.typing { position: relative; }
+.type-ghost { visibility: hidden; }
+.type-live { position: absolute; inset: 0; }
+.type-caret { display: inline-block; width: 0.08em; height: 0.92em; margin-left: 0.06em; vertical-align: -0.08em; border-radius: 1px; background: var(--a); }
+.typed .type-live .type-caret { animation: caret-blink 1.06s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
 .hero-text { max-width: 560px; display: flex; flex-direction: column; gap: 14px; }
 .hero-text p { margin: 0; }
 .hero-text p:first-child { font-size: 19px; line-height: 1.5; }
@@ -111,29 +113,6 @@ img { max-width: 100%; height: auto; }
 .arrows { display: flex; gap: 8px; }
 .round { font: inherit; font-size: 20px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #000; background: transparent; color: #000; cursor: pointer; }
 .round-ink { background: #000; color: #FFF; }
-
-.sun-what { font-size: 13px; font-weight: 600; }
-.link-button { font: inherit; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer; text-decoration: underline; text-decoration-color: var(--a); text-underline-offset: 3px; }
-.link-button[hidden] { display: none; }
-.big-number { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-.sky .small { color: var(--meta); }
-.wx-now { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
-.wx-now[hidden] { display: none; }
-.wx-icon { display: inline-flex; flex: none; }
-.wx-icon svg { width: 44px; height: 44px; }
-.wx-icon svg[hidden] { display: none; }
-.wx-icon .fill-a { fill: var(--a); }
-.wx-icon .fill-b { fill: var(--b); }
-.wx-icon .stroke-a { stroke: var(--a); stroke-width: 2; }
-.wx-text { min-width: 0; }
-.wx-label { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-.wx-temp { margin-left: auto; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-.wx-line { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
-.wx-line .small { color: var(--fg); }
-.swatches { display: inline-flex; flex: none; }
-.sw { width: 22px; height: 22px; border-radius: 999px; border: 1px solid var(--line); }
-.sw-a { background: var(--a); }
-.sw-b { background: var(--b); margin-left: -6px; }
 
 .post-rows { display: flex; flex-direction: column; }
 .post-row { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
@@ -238,4 +217,7 @@ img { max-width: 100%; height: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   body { transition: background-color 0.3s, color 0.3s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typed .type-live .type-caret { animation: none; }
 }

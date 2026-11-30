@@ -58,11 +58,10 @@ Add an entry at the top of `_data/changelog.yml` (date, kind, title, text).
 
 ## How the site behaves
 
-- **Day/Night:** Auto follows sunrise and sunset in the visitor's time zone (`assets/js/theme.js`).
-  A visitor's own choice lasts until the next sunrise or sunset.
-- **Colours:** white, grey `#808080` and black are fixed. The two accents follow the current
-  weather in Trier (Open-Meteo), using two-colour combinations from Sanzo Wada's
-  *A Dictionary of Color Combinations* (`assets/css/site.css`, `assets/js/site.js`).
+- **Day/Night:** Auto follows the visitor's device light/dark setting (`assets/js/theme.js`).
+  A visitor's own choice is remembered in their browser.
+- **Colours:** white, grey `#808080` and black are fixed. The two accents are combination
+  No. 25 from Sanzo Wada's *A Dictionary of Color Combinations* (`assets/css/site.css`).
 - **RSS:** `/feed.xml` (all), `/feed/blog.xml`, `/feed/learning.xml`.
 
 ## Preview locally

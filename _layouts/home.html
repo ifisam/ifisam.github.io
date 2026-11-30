@@ -6,7 +6,7 @@ layout: default
   <div class="row">
     <section class="tile tile-wide hero">
       {% include marker.html text=t.eyebrow %}
-      <h1 class="hero-title">{{ page.greeting }}</h1>
+      <h1 class="hero-title" data-typing>{{ page.greeting }}</h1>
       <div class="hero-text">{{ content }}</div>
       <div class="actions">
         <a class="btn btn-primary" href="{{ '/writing/' | relative_url }}">{{ t.read_writing }}</a>
@@ -47,21 +47,6 @@ layout: default
           <button type="button" class="round round-ink" data-updates-next aria-label="{{ t.older_update }}">›</button>
         </div>
       </div>
-    </section>
-
-    <section class="tile sky" data-sky>
-      {% include marker.html text=t.sky %}
-      <div class="sun-what" data-sun-what>{{ t.next_sun }}</div>
-      <div class="big-number" data-sun-time>—</div>
-      <p data-sun-line></p>
-      <p class="small"><span data-sun-place></span> <button type="button" class="link-button" data-locate hidden>{{ t.use_location }}</button></p>
-      <p class="small" data-mode-line></p>
-      <div class="wx-now" data-wx-now hidden>
-        <span class="wx-icon" aria-hidden="true">{% include wx-icons.html %}</span>
-        <div class="wx-text"><div class="wx-label" data-wx-label>{{ t.weather_checking }}</div><div class="small">{{ t.weather_in_trier }}</div></div>
-        <div class="wx-temp" data-wx-temp></div>
-      </div>
-      <div class="wx-line"><span class="swatches" aria-hidden="true"><span class="sw sw-a"></span><span class="sw sw-b"></span></span><span class="small" data-wx-line></span></div>
     </section>
   </div>
 

@@ -17,13 +17,9 @@ Iftakharul Islam, Fach Computerlinguistik und Digital Humanities, Raum B317, Uni
 
 Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. Beim Aufruf einer Seite kann GitHub technische Daten wie Ihre IP-Adresse protokollieren, um die Website auszuliefern und abzusichern. Diese Daten können in den USA verarbeitet werden. Ich habe keinen Zugriff auf diese Protokolle. Weitere Informationen finden Sie in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
-## Farben nach dem Wetter
-
-Die Akzentfarben der Website richten sich nach dem aktuellen Wetter in Trier. Dazu fragt Ihr Browser das Wetter bei [Open-Meteo](https://open-meteo.com/) für die festen Koordinaten von Trier ab. Ihr Standort wird nicht übermittelt, wie bei jeder Anfrage im Web wird aber Ihre IP-Adresse an Open-Meteo übertragen. Siehe die [Nutzungsbedingungen und Datenschutzhinweise von Open-Meteo](https://open-meteo.com/en/terms). Das Ergebnis wird bis zu einer Stunde im Sitzungsspeicher Ihres Browsers gehalten und beim Schließen des Tabs gelöscht.
-
 ## Tag und Nacht
 
-Die Einstellung „Auto“ berechnet Sonnenauf- und -untergang aus der Zeitzone Ihres Browsers, vollständig in Ihrem Browser. Dabei wird die Hauptstadt Ihrer Zeitzone verwendet (für ganz Deutschland ist das Berlin), die Zeiten können also um bis zu etwa eine Stunde abweichen. Klicken Sie auf „Meinen genauen Standort verwenden“, fragt Ihr Browser nach Ihrer Erlaubnis, und die Website berechnet Sonnenauf- und -untergang aus Ihrer auf etwa 10 km gerundeten Position. Die gerundete Position wird im lokalen Speicher Ihres Browsers gespeichert und nie übertragen. Wählen Sie selbst „Tag“ oder „Nacht“, wird diese Wahl bis zum nächsten Sonnenauf- oder -untergang im lokalen Speicher Ihres Browsers gespeichert. Es werden keine Daten übertragen.
+Die Einstellung „Auto“ folgt dem hellen oder dunklen Modus Ihres Geräts. Wählen Sie selbst „Tag“ oder „Nacht“, wird diese Wahl im lokalen Speicher Ihres Browsers gespeichert, damit sie beim nächsten Besuch erhalten bleibt. Es werden keine Daten übertragen.
 
 ## Links zu anderen Websites
 

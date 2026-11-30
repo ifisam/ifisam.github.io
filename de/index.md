@@ -5,7 +5,7 @@ ref: home
 permalink: /de/
 title: "NLP-Forschung zu KI-Sicherheit und Large Language Models"
 description: "Iftakharul Islam forscht an der Universität Trier im Bereich NLP zu Large Language Models mit Schwerpunkt auf KI-Sicherheit und vertrauenswürdiger KI."
-greeting: "Hallo, ich bin Iftakharul."
+greeting: "Hallo, ich bin Iftakharul"
 now_title: "Wissenschaftliche Hilfskraft, CL & DH"
 now_text: "Universität Trier. Social-Media-Datenanalyse, die GPU-Server der Arbeitsgruppe und Tutorium in Research Case Studies."
 ---
